@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MoosaTheGreat.com — AI-powered creative tools, smart dashboards, and modern innovation by Moosa Hussain.">
+  <meta name="theme-color" content="#000">
+  <title>Home | MoosaTheGreat.com</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ========== GLOBAL ========== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #0a0a0a;
+      color: #eee;
+      transition: all 0.3s ease;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ========== NAVBAR ========== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #000, #151515, #000);
+      padding: 1rem 2rem;
+      box-shadow: 0 0 15px rgba(255,0,0,0.2);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: red;
+    }
+    .logo span { color: grey; }
+    .logo img {
+      width: 45px; height: 45px;
+      border-radius: 50%;
+      border: 2px solid red;
+      object-fit: cover;
+    }
+
+    .nav-links a {
+      color: #eee;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .nav-links a:hover { color: #0f0; transform: scale(1.1); }
+
+    #themeToggle {
+      cursor: pointer;
+      background: #333;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-left: 15px;
+      transition: 0.3s;
+    }
+    #themeToggle:hover { background: #555; }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      text-align: center;
+      padding: 160px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h2 {
+      color: red;
+      font-size: 2.5rem;
+      text-shadow: 0 0 10px rgba(255,0,0,0.4);
+      animation: fadeInDown 1s ease-out;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 20px auto;
+      color: #ccc;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeInUp 1s ease-out 0.5s forwards;
+    }
+
+    .btn {
+      background: linear-gradient(90deg, blue, red);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 1rem;
+      margin-top: 15px;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0,0,255,0.3);
+    }
+    .btn:hover {
+      background: linear-gradient(90deg, green, lime);
+      box-shadow: 0 0 20px rgba(0,255,0,0.4);
+      transform: scale(1.05);
+    }
+
+    /* ========== SERVICES ========== */
+    .services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      padding: 60px 20px;
+      position: relative;
+    }
+    .card {
+      background: #181818;
+      padding: 25px;
+      width: 270px;
+      border-radius: 15px;
+      text-align: center;
+      transition: 0.3s ease;
+      box-shadow: 0 0 20px rgba(255,0,0,0.1);
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(0,255,0,0.3);
+    }
+    .card i {
+      font-size: 2.2rem;
+      color: red;
+      margin-bottom: 10px;
+    }
+    .card h3 { color: #fff; margin-bottom: 8px; }
+    .card p { color: #aaa; font-size: 0.95rem; }
+
+    /* ========== SCROLL BUTTON ========== */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: red;
+      color: #fff;
+      border: none;
+      padding: 12px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      z-index: 1000;
+      transition: 0.3s;
+    }
+    #scrollTopBtn:hover { background: green; }
+
+    /* ========== FOOTER ========== */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #111;
+      color: #aaa;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      border-top: 1px solid #333;
+    }
+
+    /* ========== LOADER ========== */
+    .loader {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+    .loader::after {
+      content: "";
+      width: 65px;
+      height: 65px;
+      border: 6px solid red;
+      border-top: 6px solid green;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* ========== PARTICLES ========== */
+    #particles {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      top: 0; left: 0;
+    }
+    .particle {
+      position: absolute;
+      background: rgba(0,255,0,0.3);
+      border-radius: 50%;
+      animation: float 5s linear infinite;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    @keyframes fadeInDown { from { opacity:0; transform: translateY(-20px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+    @keyframes float {
+      0% { transform: translateY(0px) translateX(0px);}
+      50% { transform: translateY(-100px) translateX(50px);}
+      100% { transform: translateY(0px) translateX(0px);}
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 10px; }
+      .nav-links a { margin: 10px 0; display: inline-block; }
+      .hero h2 { font-size: 2rem; }
+      .hero p { width: 90%; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader" id="loader"></div>
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <img src="moosa.jpg" alt="Moosa Logo">
+      <h1>Moosa<span>TheGreat.com</span></h1>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Support</a>
+      <a href="#">Contact</a>
+      <button id="themeToggle"><i class="ri-moon-fill"></i></button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h2>Welcome to MoosaTheGreat.com</h2>
+    <p>Discover a world of creativity, technology, and AI innovation. Join us to explore interactive dashboards, smart automation, and tools built for the modern creator.</p>
+    <button class="btn" onclick="redirectWithLoader('account.html')">Get Started</button>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="card">
+      <i class="ri-dashboard-fill"></i>
+      <h3>Interactive Dashboards</h3>
+      <p>Manage and explore your data with intuitive, real-time dashboards.</p>
+    </div>
+    <div class="card">
+      <i class="ri-brush-4-fill"></i>
+      <h3>Creative Tools</h3>
+      <p>Design, create, and innovate with cutting-edge AI tools and visuals.</p>
+    </div>
+    <div class="card">
+      <i class="ri-ai-fill"></i>
+      <h3>AI Integration</h3>
+      <p>Experience smart, automated solutions designed for next-gen creators.</p>
+    </div>
+  </section>
+
+  <!-- SCROLL TO TOP -->
+  <button id="scrollTopBtn"><i class="ri-arrow-up-line"></i></button>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Moosa Hussain | All Rights Reserved | Designed with ❤️ by MoosaTheGreat.com</p>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    // Loader + Redirect
+    function redirectWithLoader(url) {
+      const loader = document.getElementById('loader');
+      loader.style.display = 'flex';
+      setTimeout(() => window.location.href = url, 1000);
+    }
+
+    // Scroll to top button
+    const scrollBtn = document.getElementById("scrollTopBtn");
+    window.onscroll = () => scrollBtn.style.display = window.scrollY > 200 ? "block" : "none";
+    scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Theme Toggle (Dark/Light)
+    const toggle = document.getElementById('themeToggle');
+    toggle.onclick = () => {
+      document.body.classList.toggle('light');
+      if (document.body.classList.contains('light')) {
+        document.body.style.background = '#f5f5f5';
+        document.body.style.color = '#111';
+        toggle.innerHTML = '<i class="ri-sun-fill"></i>';
+      } else {
+        document.body.style.background = '#0a0a0a';
+        document.body.style.color = '#eee';
+        toggle.innerHTML = '<i class="ri-moon-fill"></i>';
+      }
+    };
+
+    // Floating particles
+    const particles = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.width = p.style.height = Math.random() * 6 + 3 + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.top = Math.random() * 100 + '%';
+      p.style.animationDuration = (Math.random() * 6 + 4) + 's';
+      particles.appendChild(p);
+    }
+
+    // Example JWT auth placeholder
+    // (connect to your backend API when ready)
+    /*
+    fetch('/api/verify', {
+      headers: { 'Authorization': 'Bearer ' + localStorage.getItem('token') }
+    }).then(res => {
+      if (res.status !== 200) window.location.href = '/login.html';
+    });
+    */
+  </script>
+</body>
+</html>
